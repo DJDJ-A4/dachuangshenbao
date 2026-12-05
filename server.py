@@ -831,7 +831,8 @@ def lan_addresses(port: int) -> list[str]:
 
 def main():
     init_db()
-    host = os.environ.get("HOST", "127.0.0.1")
+    default_host = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"
+    host = os.environ.get("HOST", default_host)
     try:
         port = int(os.environ.get("PORT", "8000"))
     except ValueError:

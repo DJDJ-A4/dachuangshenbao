@@ -49,7 +49,7 @@ COOKIE_SECURE=1
 
 6. 在 Networking 中生成公开域名。
 
-Railway 会自动注入 `PORT`，`server.py` 已经支持读取 `PORT`。
+Railway 会自动注入 `PORT`；服务检测到 `PORT` 时会默认绑定 `0.0.0.0`。仍建议设置 `COOKIE_SECURE=1`，并挂载 Volume。
 
 ---
 
