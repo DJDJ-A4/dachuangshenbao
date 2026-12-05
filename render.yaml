@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: xaut-dachuang
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: COOKIE_SECURE
+        value: "1"
+    disk:
+      name: xaut-data
+      mountPath: /app/data
+      sizeGB: 1

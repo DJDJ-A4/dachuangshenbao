@@ -1,0 +1,20 @@
+# 西安理工大学大创申报交流平台 · Nginx 反向代理示例
+# 将 dachuang.example.edu.cn 替换为学校批准的真实域名。
+# 生产环境请使用学校统一 HTTPS 证书，并接入统一身份认证。
+
+server {
+    listen 80;
+    server_name dachuang.example.edu.cn;
+
+    client_max_body_size 2m;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+}

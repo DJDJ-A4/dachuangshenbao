@@ -1,0 +1,7 @@
+data/
+wechat/
+__pycache__/
+*.pyc
+*.db
+*.zip
+.git/
